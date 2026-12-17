@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LivePaper — Details for the Two Pending Decisions</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161c24; --panel2:#1c2430; --line:#2a3441;
+    --ink:#e6edf3; --muted:#9db0c0; --accent:#4ea1ff; --ok:#3fb950;
+    --warn:#d29922; --bad:#f85149; --code:#0b1016;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:24px 16px 64px; background:var(--bg); color:var(--ink);
+    font:15px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  .wrap{max-width:1080px; margin:0 auto}
+  h1{font-size:26px; margin:0 0 4px; letter-spacing:-.2px}
+  h2{font-size:20px; margin:36px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line)}
+  h3{font-size:16px; margin:22px 0 8px; color:var(--accent)}
+  h4{font-size:14px; margin:16px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px; padding:0}
+  li{margin:5px 0}
+  .sub{color:var(--muted); font-size:13.5px}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px}
+  code,kbd{font-family:"Cascadia Mono",Consolas,"Courier New",monospace; font-size:13px}
+  code{background:var(--code); border:1px solid var(--line); border-radius:4px; padding:1px 5px; color:#c9e3ff}
+  pre{background:var(--code); border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; margin:10px 0}
+  pre code{background:none; border:0; padding:0; color:#d6e6f5}
+  table{width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+  th{background:var(--panel2); color:var(--ink); font-weight:600}
+  td.k{white-space:nowrap; color:var(--muted)}
+  .scroll{overflow-x:auto}
+  .badge{display:inline-block; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:600; border:1px solid}
+  .b-ok{color:var(--ok); border-color:#23512c; background:#12261a}
+  .b-warn{color:var(--warn); border-color:#5c4514; background:#241d0c}
+  .b-bad{color:var(--bad); border-color:#5c2323; background:#2a1214}
+  .b-info{color:var(--accent); border-color:#1d4568; background:#0f2233}
+  .rec{border-left:3px solid var(--ok)}
+  .note{border-left:3px solid var(--warn)}
+  .tag{font-size:11.5px; color:var(--muted); letter-spacing:.04em; text-transform:uppercase}
+  hr{border:0; border-top:1px solid var(--line); margin:28px 0}
+  .small{font-size:12.5px; color:var(--muted)}
+  .num{color:var(--accent); font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>LivePaper — Details for the Two Pending Decisions</h1>
+<p class="sub">Reference page for the two questions waiting in the main session. All statements come from files read in this workspace or from commands run here. Items I could not confirm are marked <span class="badge b-warn">unverified</span>.</p>
+
+<div class="panel">
+  <p class="tag">Environment</p>
+  <p style="margin:4px 0"><code>Microsoft Windows [Version 10.0.26300.10251]</code> — this build is newer than Windows 11 24H2. That matters for Question 1 and Question 2.</p>
+  <p class="small" style="margin:4px 0">Working directory: <code>C:\Users\Drew\Desktop\LivePaper</code>. Shell: <code>cmd.exe</code>. No Git repository exists here (<code>git log</code> returned <code>fatal: not a git repository</code>).</p>
+</div>
+
+<h2>0. State that I verified</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th style="width:26%">Item</th><th style="width:44%">Result</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Solution build</td><td><code>dotnet build LivePaper.sln</code> → <code>Build succeeded. 0 Warning(s) 0 Error(s)</code></td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k">Tests</td><td><code>dotnet test tests\LivePaper.Core.Tests\...</code> → <code>Failed: 0, Passed: 3, Total: 3</code></td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k">Phase 1 code</td><td>Exists: <code>Win32Native.cs</code>, <code>WorkerWInjector.cs</code>, <code>DesktopShellContext.cs</code>, <code>DisplayMonitorHelper.cs</code>, <code>WallpaperWindowHost.cs</code>, <code>DxgiSurfacePresenter.cs</code></td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k">Phase 2 code</td><td>Does not exist. <code>IVideoPlayer</code>, <code>LibVLC</code>, <code>IMFMediaEngine</code> appear only in <code>PLAN.md</code>, <code>PHASES.md</code>, <code>AGENTS.md</code></td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k"><code>PHASES.md</code> checkboxes</td><td>All tasks in all 6 phases are still <code>- [ ]</code>, including Phase 1 tasks 1.1 to 1.5</td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k">Session memory</td><td>Both <code>MEMORY.md</code> catalogs are empty. No notes from the previous session exist</td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k">Last edited files</td><td><code>WallpaperWindowHost.cs</code> then <code>DxgiSurfacePresenter.cs</code> (newest first)</td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k">Built app</td><td><code>src\LivePaper.App\bin\Debug\net8.0-windows10.0.19041.0\win-x64\LivePaper.App.exe</code> exists</td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k">LibVLC in NuGet cache</td><td>Absent. No <code>*libvlc*</code> folder under <code>C:\Users\Drew\.nuget\packages</code>. A restore would need network access</td><td><span class="badge b-ok">verified</span></td></tr>
+    <tr><td class="k">Pixels on your desktop</td><td>Unknown. No test asserts rendered pixels. No screenshot exists in the workspace</td><td><span class="badge b-warn">unverified</span></td></tr>
+    <tr><td class="k">Media Foundation runtime on this machine</td><td>Not probed. I did not call <code>MFStartup</code> or query MF availability</td><td><span class="badge b-warn">unverified</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<hr>
+
+<h2>1. Question 1 — Did the Phase 1 test host render on your desktop?</h2>
+
+<h3>1.1 Why this question exists</h3>
+<p>The last code written in this project was a rendering fix. The doc comment in <code>DxgiSurfacePresenter.cs</code> states the reason:</p>
+<pre><code>/// Lightweight D3D11 + DXGI flip-model swapchain presenter for WallpaperWindowHost.
+/// Required on Windows 11 24H2+ / 26H2 where Progman carries WS_EX_NOREDIRECTIONBITMAP
+/// and DWM composites child windows only via DXGI/DirectComposition surfaces.</code></pre>
+<p>Your build is <code>10.0.26300</code>. It falls in that category. So this fix targets your machine.</p>
+<p>The automated tests check window relationships. They do not check visible pixels. Only your eyes can close that gap.</p>
+
+<h3>1.2 What the three passing tests already prove</h3>
+<p>Source: <code>tests\LivePaper.Core.Tests\WorkerWIntegrationTests.cs</code>.</p>
+<ul>
+  <li>At least one monitor exists, one is primary, and every monitor has positive width and height.</li>
+  <li><code>WorkerWInjector.DiscoverOrSpawnWorkerW()</code> returns a valid context. Progman, <code>SHELLDLL_DefView</code>, <code>SysListView32</code>, and the target <code>WorkerW</code> handles are all non-zero.</li>
+  <li>The host window parent equals the expected <code>WorkerW</code>. <code>WS_CHILD</code> is set. <code>WS_POPUP</code> is cleared.</li>
+  <li>The host carries <code>WS_EX_TRANSPARENT</code>, <code>WS_EX_NOACTIVATE</code>, and <code>WS_EX_TOOLWINDOW</code>.</li>
+  <li>The host sits strictly behind the desktop icons in Z-order.</li>
+  <li>The host rectangle equals the primary monitor bounds.</li>
+  <li><code>WM_NCHITTEST</code> returns <code>HTTRANSPARENT</code> (-1). <code>WM_MOUSEACTIVATE</code> returns <code>MA_NOACTIVATE</code> (3).</li>
+  <li>For raised-Progman and direct-Progman topologies, <code>ChildWindowFromPointEx</code> hits <code>SHELLDLL_DefView</code>, not the host.</li>
+  <li><code>Dispose()</code> destroys the native window.</li>
+</ul>
+
+<h3>1.3 What those tests cannot prove</h3>
+<ul>
+  <li>That any pixel is visible. No screenshot or pixel assertion exists.</li>
+  <li>That the DXGI path is active. <code>WallpaperWindowHost.UsesDxgiPresenter</code> exists but no test reads it. If <code>DxgiSurfacePresenter.TryCreate</code> returns null, the code silently removes <code>WS_EX_NOREDIRECTIONBITMAP</code> and falls back to GDI painting.</li>
+  <li>That the desktop right-click menu and the icon selection box work by hand.</li>
+  <li>Behavior on a second monitor. The test injects into the primary monitor only.</li>
+  <li>Stability over time. No endurance or leak test exists yet.</li>
+</ul>
+
+<h3>1.4 How to check it yourself in about one minute</h3>
+<ol>
+  <li>Start the app: <code>src\LivePaper.App\bin\Debug\net8.0-windows10.0.19041.0\win-x64\LivePaper.App.exe</code></li>
+  <li>Click <strong>Inject Test Host</strong>.</li>
+  <li>Look at the desktop. Expected: a dark blue fill, a 120-pixel grid, and the label <code>LivePaper • Phase 1 WorkerW Host</code> with a topology line.</li>
+  <li>Confirm the desktop icons are still visible on top of that fill.</li>
+  <li>Right-click the desktop. Confirm the context menu opens.</li>
+  <li>Drag a selection box across the icons. Confirm the icons select.</li>
+  <li>Read the diagnostics panel. It prints <code>Verification Passed</code>, the parent handles, and the detected <code>Topology</code> value.</li>
+</ol>
+<p class="small">Alternative: run <code>dotnet test</code> on the test project. It injects the same host for a few milliseconds. That path is too fast to observe by eye.</p>
+
+<h3>1.5 The three options, in detail</h3>
+
+<div class="panel">
+  <p><span class="badge b-info">Option A</span> <strong>"Yes, renders behind icons"</strong></p>
+  <h4>Meaning</h4>
+  <p>You saw the colored fill and grid behind the icons. Icons, right-click, and the selection box still work.</p>
+  <h4>What I would do next</h4>
+  <ol>
+    <li>Tick Phase 1 tasks 1.1 to 1.5 and Milestone 1 in <code>PHASES.md</code>.</li>
+    <li>Start Phase 2 with Task 2.1 (<code>IVideoPlayer.cs</code>) and Task 2.2 (backend).</li>
+  </ol>
+  <h4>Impact</h4>
+  <p>Fastest route to video work. Phase 1 stays as the stable base.</p>
+  <h4>Risks</h4>
+  <ul>
+    <li>If the visual result is actually broken, Phase 2 code is built on an unstable base.</li>
+    <li>Mitigation: the <strong>Verify Z-Order &amp; Styles</strong> button and the three tests stay available as regression checks.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <p><span class="badge b-info">Option B</span> <strong>"Window shows but wrong Z/blank"</strong></p>
+  <h4>Meaning</h4>
+  <p>Something appears, but it is black, it covers the icons, it flickers, or it is on the wrong monitor.</p>
+  <h4>What I would do next</h4>
+  <p>Debug before Phase 2. Candidate causes, taken from the current code:</p>
+  <ul>
+    <li>Presenter creation failed and the GDI fallback ran. Check <code>UsesDxgiPresenter</code>.</li>
+    <li>Wrong topology branch in <code>ProbeShellTopology</code>. Three branches exist: <code>RaisedProgmanChildWorkerW</code>, <code>ClassicSiblingWorkerW</code>, <code>ProgmanDirectBehindIcons</code>.</li>
+    <li>Z-order insertion. <code>AttachWindowToWorkerW</code> uses <code>SHELLDLL_DefView</code> as the insert-after target for the direct-Progman branch and <code>HWND_BOTTOM</code> for the others.</li>
+    <li>Bounds mapping. <code>Win32Native.ScreenRectToClientRect</code> converts screen coordinates into parent client coordinates.</li>
+    <li>DPI scaling. The window thread sets <code>DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2</code>, and <code>app.manifest</code> declares <code>PerMonitorV2</code>.</li>
+    <li>DWM cloaking. <code>DWMWA_CLOAKED</code> is declared in <code>Win32Native.cs</code> but never queried.</li>
+    <li>Alpha handling. The GDI upload path forces <code>0xFF000000</code> on every pixel because GDI writes zero alpha.</li>
+  </ul>
+  <h4>Impact</h4>
+  <p>Phase 2 is delayed until rendering is correct.</p>
+  <h4>Risks</h4>
+  <ul>
+    <li>Debugging a desktop-composited window is slow. I cannot see your screen.</li>
+    <li>I would need your observations after each change, or a screenshot.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <p><span class="badge b-info">Option C</span> <strong>"Never ran it visually"</strong></p>
+  <h4>Meaning</h4>
+  <p>Only automated tests have run. Nobody looked at the desktop.</p>
+  <h4>What I would do next</h4>
+  <ol>
+    <li>Mark Phase 1 as code-complete in <code>PHASES.md</code>.</li>
+    <li>Add an explicit note that visual verification is pending.</li>
+    <li>Give you the seven-step check from section 1.4 to run at your convenience.</li>
+    <li>Start Phase 2 Task 2.1 and Task 2.2.</li>
+  </ol>
+  <h4>Impact</h4>
+  <p>Progress continues without a blocking manual step.</p>
+  <h4>Risks</h4>
+  <ul>
+    <li>A Phase 1 rendering defect can appear later and mix with video-engine defects. Separating the two costs time.</li>
+    <li>Mitigation: Phase 2 keeps the solid-color diagnostic overlay as a fallback render mode, so the two layers stay distinguishable.</li>
+  </ul>
+</div>
+
+<p class="note panel"><strong>Scope note.</strong> Your answer changes only <code>PHASES.md</code> checkboxes, plus debug edits if you pick Option B. It does not delete or rewrite existing work.</p>
+
+<hr>
+
+<h2>2. Question 2 — Which video backend should Phase 2 use?</h2>
+
+<h3>2.1 What the rendering pipeline looks like today</h3>
+<p>Facts read from <code>DxgiSurfacePresenter.cs</code> and <code>WallpaperWindowHost.cs</code>:</p>
+<ul>
+  <li>One call creates the device and the swapchain: <code>D3D11CreateDeviceAndSwapChain</code>.</li>
+  <li>Swapchain format is <code>DXGI_FORMAT_B8G8R8A8_UNORM</code> (87). Buffer count is 2. Swap effect is <code>DXGI_SWAP_EFFECT_FLIP_DISCARD</code> (4). <code>Windowed</code> is true. <code>OutputWindow</code> is the host HWND.</li>
+  <li>Driver type <code>D3D_DRIVER_TYPE_HARDWARE</code> is tried first, then <code>D3D_DRIVER_TYPE_WARP</code>.</li>
+  <li>COM methods are called through unsafe function pointers into vtables. Examples: <code>Present</code> index 8, <code>GetBuffer</code> index 9, <code>ResizeBuffers</code> index 13, <code>UpdateSubresource</code> index 48, <code>ClearRenderTargetView</code> index 50.</li>
+  <li>Two frame paths exist today. <code>ClearAndPresent</code> paints a solid color. <code>UploadDibAndPresent</code> draws a GDI DIB and uploads it with <code>UpdateSubresource</code>.</li>
+  <li>No video frame path exists. Nothing copies a decoded texture into the backbuffer.</li>
+  <li><code>_device</code>, <code>_context</code>, and <code>_swapChain</code> are private. The class exposes no accessor. Any video engine needs access to them.</li>
+  <li>The presenter lives on the dedicated STA message thread inside <code>WallpaperWindowHost</code>. It resizes on <code>WM_SIZE</code> and repaints on <code>WM_APP + 3</code>.</li>
+  <li><code>LivePaper.Core.csproj</code> already sets <code>AllowUnsafeBlocks</code> to <code>true</code>.</li>
+</ul>
+
+<h3>2.2 What Phase 2 requires from any backend</h3>
+<p>Source: <code>PHASES.md</code> tasks 2.1 to 2.5.</p>
+<ul>
+  <li>Hardware-accelerated MP4 decoding (DXVA2 or D3D11).</li>
+  <li>Gapless looping with no visible seam.</li>
+  <li>Muted audio by default, with volume control hooks.</li>
+  <li>Three fit modes: Fit with bars, Fill with crop, Stretch.</li>
+  <li>One player per monitor, from Win32 monitor queries.</li>
+  <li>Memory and GPU benchmarks for 1080p and 4K loops.</li>
+</ul>
+<p class="small">Targets from <code>PLAN.md</code> Definition of Done: smooth 60 FPS looping, under 2% CPU, under 5% GPU, single <code>.exe</code> footprint.</p>
+
+<h3>2.3 Option 1 — IMFMediaEngine plus the existing D3D11 device</h3>
+<div class="panel rec">
+  <h4>Meaning</h4>
+  <p>Media Foundation decodes the MP4 with D3D11 hardware acceleration. Frames land in the same D3D11 device that <code>DxgiSurfacePresenter</code> already creates.</p>
+
+  <h4>Code I would have to write</h4>
+  <ul>
+    <li>COM declarations: <code>IMFMediaEngine</code>, <code>IMFMediaEngineEx</code>, <code>IMFAttributes</code>, <code>IMFMediaSource</code>, plus their GUIDs and vtable layouts.</li>
+    <li>Startup calls: <code>MFStartup</code>, <code>MFCreateDXGIDeviceManager</code>, device multithread protection through <code>ID3D11Multithread</code>.</li>
+    <li>Accessors on <code>DxgiSurfacePresenter</code> so the engine can reach the device and the swapchain.</li>
+    <li>Fit-mode math, driven by <code>IMFMediaEngine.GetNativeVideoSize</code>.</li>
+    <li>An event callback for <code>MF_MEDIA_ENGINE_EVENT_ENDED</code> and for error events, to drive the loop and diagnostics.</li>
+  </ul>
+
+  <h4>Two frame-delivery routes</h4>
+  <p class="small"><span class="badge b-warn">design, not yet in code</span> These are documented Media Foundation APIs. I have not implemented or tested them here.</p>
+  <ul>
+    <li><strong>Route A, windowless swapchain.</strong> Call <code>EnableWindowlessSwapchainMode(true)</code> and <code>SetSwapchain</code>. Media Foundation presents frames itself. Less code. Less control over scaling and present timing.</li>
+    <li><strong>Route B, manual transfer.</strong> Call <code>IMFMediaEngineEx.TransferVideo</code> into our backbuffer each frame. We control present timing. We can apply crop and scale with <code>ID3D11VideoContext.VideoProcessorBlt</code> or a full-screen quad. More code. Better fit-mode control.</li>
+  </ul>
+
+  <h4>Impact</h4>
+  <ul>
+    <li>No new NuGet packages. Installer size stays small.</li>
+    <li>One rendering path. The DXGI compositing fix from Phase 1 keeps working.</li>
+    <li>Matches the unsafe COM vtable style already used in this repository.</li>
+  </ul>
+
+  <h4>Risks</h4>
+  <ul>
+    <li>Largest amount of interop code of the three options.</li>
+    <li>Vtable indices must be exact. A wrong index produces a crash at run time, not a compile error.</li>
+    <li>Windows N editions need the Media Feature Pack installed.</li>
+    <li>Native debugging is harder than managed debugging.</li>
+  </ul>
+</div>
+
+<h3>2.4 Option 2 — LibVLCSharp</h3>
+<div class="panel">
+  <h4>Meaning</h4>
+  <p>A managed wrapper over <code>libvlc</code>. It plays the MP4 and renders into an HWND, either one we pass or one it creates as a child window.</p>
+
+  <h4>Impact</h4>
+  <ul>
+    <li>Fastest route to visible video. Playback, seek, rate, volume, and mute APIs are ready.</li>
+    <li>Looping is a media option such as <code>input-repeat</code>.</li>
+    <li>Broad codec coverage beyond MP4.</li>
+  </ul>
+
+  <h4>Risks</h4>
+  <ul>
+    <li>Adds native binaries from the <code>VideoLAN.LibVLC.Windows</code> package. The commonly cited size is about 80 MB. <span class="badge b-warn">unverified</span> — I did not download it.</li>
+    <li>Those packages are not in your local NuGet cache. A restore needs network access. <span class="badge b-ok">verified</span> absent.</li>
+    <li>LGPL license terms apply to distribution. Phase 6 packaging would need to honor them.</li>
+    <li>Rendering conflict. <code>libvlc</code> draws into its own HWND. Your build <code>10.0.26300</code> is exactly the case where Phase 1 needed <code>WS_EX_NOREDIRECTIONBITMAP</code> plus DXGI surfaces. A second HWND path can re-open the black-screen problem that <code>DxgiSurfacePresenter</code> solved.</li>
+    <li>Two rendering paths to maintain side by side.</li>
+    <li>Larger installer and higher idle memory than the <code>PLAN.md</code> footprint target.</li>
+    <li>Fit modes come from <code>libvlc</code> aspect-ratio strings, not from our own rectangle math. Less precise control.</li>
+  </ul>
+</div>
+
+<h3>2.5 Option 3 — Build the IVideoPlayer abstraction first</h3>
+<div class="panel">
+  <h4>Meaning</h4>
+  <p>Write Task 2.1 only. Deliver the interface, the fit-mode rectangle math for Fit, Fill, and Stretch, the per-monitor player plumbing, and a stub implementation.</p>
+
+  <h4>Impact</h4>
+  <ul>
+    <li>No backend lock-in. The decision moves to a later date.</li>
+    <li>The fit-mode math is pure. It can be unit-tested with xUnit without a desktop, a GPU, or a video file.</li>
+    <li>Per-monitor plumbing pairs naturally with the existing <code>DisplayMonitorHelper</code>.</li>
+  </ul>
+
+  <h4>Risks</h4>
+  <ul>
+    <li>The interface may not fit the real backend. Frame delivery, threading, and disposal differ strongly between Media Foundation and <code>libvlc</code>.</li>
+    <li>A second refactor is likely once a backend is chosen.</li>
+    <li>No visible video appears in this step.</li>
+  </ul>
+</div>
+
+<h3>2.6 Side-by-side comparison</h3>
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th style="width:22%">Criterion</th><th>Option 1: IMFMediaEngine</th><th>Option 2: LibVLCSharp</th><th>Option 3: Abstraction only</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="k">New dependencies</td><td>None</td><td>2 NuGet packages plus native binaries</td><td>None</td></tr>
+    <tr><td class="k">Time to first visible video</td><td>Longest</td><td>Shortest</td><td>None in this step</td></tr>
+    <tr><td class="k">Hardware decode</td><td>D3D11VA, into our device</td><td>DXVA2 or D3D11, inside libvlc</td><td>Deferred</td></tr>
+    <tr><td class="k">Uses existing DXGI swapchain</td><td>Yes</td><td>No, separate HWND path</td><td>Not applicable</td></tr>
+    <tr><td class="k">Gapless loop control</td><td>Full, through engine events</td><td>Good, through media options</td><td>Deferred</td></tr>
+    <tr><td class="k">Fit-mode precision</td><td>Full, our own rectangle math</td><td>Limited, libvlc aspect strings</td><td>Full, and unit-testable</td></tr>
+    <tr><td class="k">Installer size</td><td>Smallest</td><td>Largest</td><td>Unchanged</td></tr>
+    <tr><td class="k">Main risk</td><td>Hand-written COM interop</td><td>Compositing conflict on build 26300</td><td>Rework after backend choice</td></tr>
+    <tr><td class="k">Needs network restore</td><td>No</td><td>Yes <span class="badge b-ok">verified</span></td><td>No</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>2.7 Recommendation and reasons</h3>
+<div class="panel rec">
+  <p><strong>Recommended: Option 1, combined with a thin <code>IVideoPlayer</code> interface.</strong></p>
+  <p>This pairing delivers Option 1 with part of the value of Option 3.</p>
+  <h4>Reasons</h4>
+  <ol>
+    <li><span class="num">Reuse.</span> The D3D11 device and flip-model swapchain already exist. They already solve compositing on build <code>10.0.26300</code>. Media Foundation can decode into that same device.</li>
+    <li><span class="num">One path.</span> A single rendering path avoids re-opening the black-screen problem from Phase 1. Option 2 would add a second HWND path.</li>
+    <li><span class="num">Footprint.</span> <code>PLAN.md</code> targets under 2% CPU, under 5% GPU, and a single small executable. Option 1 adds no binaries.</li>
+    <li><span class="num">Style.</span> The repository already calls COM through unsafe vtable pointers. Option 1 extends an established pattern instead of introducing a new one.</li>
+    <li><span class="num">Control.</span> Route B gives exact control of crop, scale, and present timing. That control is what Task 2.3 fit modes and Task 2.5 benchmarks need.</li>
+    <li><span class="num">Testability.</span> The thin interface keeps fit-mode math pure and unit-testable, which is the main benefit of Option 3.</li>
+  </ol>
+  <h4>When Option 2 is the better choice</h4>
+  <ul>
+    <li>You want moving video on the desktop today and accept the binary size.</li>
+    <li>You need codecs beyond MP4.</li>
+    <li>Network restore works and LGPL distribution terms are acceptable for Phase 6.</li>
+  </ul>
+  <h4>When Option 3 alone is the better choice</h4>
+  <ul>
+    <li>You want to review the interface and the fit-mode math before any backend commitment.</li>
+    <li>You expect a third backend later, for example FFmpeg.</li>
+  </ul>
+</div>
+
+<h3>2.8 Files each option would touch</h3>
+<div class="scroll">
+<table>
+  <thead><tr><th style="width:22%">Option</th><th>Expected changes</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="k">Option 1</td>
+      <td>New: <code>src\LivePaper.Core\Video\IVideoPlayer.cs</code>, <code>MfVideoPlayer.cs</code>, <code>VideoFitMode.cs</code>, MF COM interop file. Edited: <code>DxgiSurfacePresenter.cs</code> (expose device and swapchain, add a video frame path), <code>WallpaperWindowHost.cs</code> (drive present from frames), <code>PHASES.md</code>. Project file: no change, <code>AllowUnsafeBlocks</code> is already <code>true</code>.</td>
+    </tr>
+    <tr>
+      <td class="k">Option 2</td>
+      <td>New: <code>src\LivePaper.Core\Video\IVideoPlayer.cs</code>, <code>VlcVideoPlayer.cs</code>. Edited: <code>LivePaper.Core.csproj</code> (add <code>LibVLCSharp</code> and <code>VideoLAN.LibVLC.Windows</code>), <code>WallpaperWindowHost.cs</code> (host a child HWND), <code>PHASES.md</code>. Requires network restore.</td>
+    </tr>
+    <tr>
+      <td class="k">Option 3</td>
+      <td>New: <code>src\LivePaper.Core\Video\IVideoPlayer.cs</code>, <code>VideoFitMode.cs</code>, a stub player, and unit tests under <code>tests\LivePaper.Core.Tests</code>. Edited: <code>PHASES.md</code> task 2.1 only. No project file change.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<hr>
+
+<h2>3. Items I did not verify</h2>
+<div class="panel note">
+<ul>
+  <li>Whether wallpaper pixels appear on your screen. No test and no screenshot covers this.</li>
+  <li>Whether the DXGI presenter is active at run time, or whether the GDI fallback ran.</li>
+  <li>Media Foundation availability and codec support on this machine. I did not call <code>MFStartup</code>.</li>
+  <li>Exact Media Foundation and libvlc behavior on build <code>10.0.26300</code>. Both are documented APIs, not tested here.</li>
+  <li>The <code>VideoLAN.LibVLC.Windows</code> download size. The 80 MB figure is an estimate.</li>
+  <li>Multi-monitor rendering. Existing tests use the primary monitor only.</li>
+  <li>CPU, GPU, and memory numbers. Phase 2 Task 2.5 benchmarks do not exist yet.</li>
+  <li>Long-run stability. No endurance test exists yet.</li>
+</ul>
+</div>
+
+<p class="small">This page is a reference only. It does not submit an answer and it changes nothing in the main session. No workspace file other than this page was written.</p>
+
+</div>
+</body>
+</html>

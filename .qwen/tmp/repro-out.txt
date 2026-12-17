@@ -1,0 +1,6 @@
+[   0.00s] BEGIN host.Start
+[   0.09s] END   host.Start
+[   0.09s] UsesDxgiPresenter=True SupportsVideoPlayback=True
+[   0.09s] BEGIN CreateVideoPlayer
+[   0.09s] END   CreateVideoPlayer
+[   0.09s] BEGIN Open

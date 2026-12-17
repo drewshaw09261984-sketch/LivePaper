@@ -1,0 +1,24 @@
+Thread (0x2BB8):
+  [Native Frames]
+  LivePaper.Core!LivePaper.Core.Video.MediaFoundationNative.CallVoid(int,int32)
+  LivePaper.Core!LivePaper.Core.Video.MediaFoundationNative.EngineLoad(int)
+  LivePaper.Core!LivePaper.Core.Video.MediaEngineVideoPlayer.Open(class System.String)
+  ReproHang!Program+<>c__DisplayClass0_0.<<Main>$>b__6()
+  ReproHang!Program+<>c__DisplayClass0_0.<<Main>$>g__Step|1(class System.String,class System.Action)
+  ReproHang!Program.<Main>$(class System.String[])
+
+Thread (0x4E8C):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.Thread.Sleep(int32)
+  ReproHang!Program+<>c__DisplayClass0_0.<<Main>$>b__12()
+
+Thread (0x4390):
+  [Native Frames]
+  LivePaper.Core!LivePaper.Core.Win32.WallpaperWindowHost.RunMessageLoop(class LivePaper.Core.Win32.DesktopShellContext,value class RECT,class System.Threading.ManualResetEventSlim,class System.Exception&)
+  LivePaper.Core!LivePaper.Core.Win32.WallpaperWindowHost+<>c__DisplayClass34_0.<Start>b__0()
+
+Thread (0x3860):
+  [Native Frames]
+  LivePaper.Core!LivePaper.Core.Video.MediaEngineVideoPlayer.OnEngineEvent(unsigned int32,unsigned int,unsigned int32)
+  LivePaper.Core!LivePaper.Core.Video.MediaEngineVideoPlayer+EngineNotify.EventNotify(unsigned int32,unsigned int,unsigned int32)
+
