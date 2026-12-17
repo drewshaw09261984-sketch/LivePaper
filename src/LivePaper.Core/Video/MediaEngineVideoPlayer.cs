@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using LivePaper.Core.Win32;
 
@@ -17,6 +18,10 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
     private readonly IntPtr _device;
     private readonly object _sync = new();
     private readonly EngineNotify _notify;
+    private readonly ConcurrentQueue<(uint MediaEvent, ulong Param1, uint Param2)> _eventQueue = new();
+    private readonly AutoResetEvent _eventSignal = new(false);
+    private readonly Thread _eventDispatchThread;
+    private volatile bool _eventShutdown;
 
     private IntPtr _factory;
     private IntPtr _engine;
@@ -51,6 +56,12 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
 
         _device = d3d11Device;
         _notify = new EngineNotify(this);
+        _eventDispatchThread = new Thread(RunEventDispatchLoop)
+        {
+            IsBackground = true,
+            Name = "LivePaper.MediaEngineEvents"
+        };
+        _eventDispatchThread.Start();
     }
 
     public VideoPlaybackState State => _state;
@@ -284,6 +295,14 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
             _state = VideoPlaybackState.Unloaded;
         }
 
+        _eventShutdown = true;
+        _eventSignal.Set();
+        if (_eventDispatchThread.Join(TimeSpan.FromSeconds(2)))
+        {
+            // Only safe to dispose once the dispatch thread can no longer call Set().
+            _eventSignal.Dispose();
+        }
+
         lock (StartupSync)
         {
             if (_mfStarted)
@@ -437,10 +456,39 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
     }
 
     /// <summary>
-    /// Handles an engine event on Media Foundation's callback thread, then raises the managed events
+    /// Called on Media Foundation's callback thread. It must never block: engine calls made while
+    /// <c>_sync</c> is held (<c>Load</c>, <c>Shutdown</c>, <c>TransferVideoFrame</c>) can synchronously
+    /// wait for a pending <c>EventNotify</c> to return, so touching <c>_sync</c> here deadlocks.
+    /// Events are queued for <see cref="RunEventDispatchLoop"/> instead.
+    /// </summary>
+    private void EnqueueEngineEvent(uint mediaEvent, UIntPtr param1, uint param2)
+    {
+        _eventQueue.Enqueue((mediaEvent, param1.ToUInt64(), param2));
+        _eventSignal.Set();
+    }
+
+    private void RunEventDispatchLoop()
+    {
+        while (true)
+        {
+            _eventSignal.WaitOne();
+            while (_eventQueue.TryDequeue(out (uint MediaEvent, ulong Param1, uint Param2) evt))
+            {
+                ProcessEngineEvent(evt.MediaEvent, evt.Param1, evt.Param2);
+            }
+
+            if (_eventShutdown && _eventQueue.IsEmpty)
+            {
+                return;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Handles a queued engine event on the dispatch thread, then raises the managed events
     /// outside <c>_sync</c> so subscriber code cannot deadlock against playback calls.
     /// </summary>
-    private void OnEngineEvent(uint mediaEvent, UIntPtr param1, uint param2)
+    private void ProcessEngineEvent(uint mediaEvent, ulong param1, uint param2)
     {
         EventHandler? opened = null;
         EventHandler? ended = null;
@@ -507,7 +555,7 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
                     break;
 
                 case MediaFoundationNative.EventError:
-                    int hresult = unchecked((int)param1.ToUInt64());
+                    int hresult = unchecked((int)param1);
                     _state = VideoPlaybackState.Faulted;
                     error = new VideoPlaybackError(
                         $"Media engine error 0x{param2:X8} (HRESULT 0x{hresult:X8}).",
@@ -536,7 +584,7 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
     {
         public int EventNotify(uint mediaEvent, UIntPtr param1, uint param2)
         {
-            owner.OnEngineEvent(mediaEvent, param1, param2);
+            owner.EnqueueEngineEvent(mediaEvent, param1, param2);
             return 0;
         }
     }

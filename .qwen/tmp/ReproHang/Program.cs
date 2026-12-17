@@ -58,8 +58,43 @@ Log($"Waiting for MediaOpened (state={player.State})...");
 bool got = opened.Wait(TimeSpan.FromSeconds(15));
 Log($"MediaOpened fired={got}, state={player.State}, size={player.NativeWidth}x{player.NativeHeight}");
 
-Thread.Sleep(750);
-Log($"Position after 750ms: {player.Position}, state={player.State}");
+// Reflection probes into the internal engine (MediaFoundationNative is internal).
+var asm = typeof(MediaEngineVideoPlayer).Assembly;
+var native = asm.GetType("LivePaper.Core.Video.MediaFoundationNative")!;
+var engineField = typeof(MediaEngineVideoPlayer).GetField("_engine",
+    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+IntPtr EnginePtr() => (IntPtr)engineField.GetValue(player)!;
+ushort ReadyState() => (ushort)native.GetMethod("EngineGetReadyState")!.Invoke(null, new object[] { EnginePtr() })!;
+bool IsPaused() => (bool)native.GetMethod("EngineIsPaused")!.Invoke(null, new object[] { EnginePtr() })!;
+double Duration() => (double)native.GetMethod("EngineGetDuration")!.Invoke(null, new object[] { EnginePtr() })!;
+double CurTime() => (double)native.GetMethod("EngineGetCurrentTime")!.Invoke(null, new object[] { EnginePtr() })!;
+
+for (int i = 0; i < 4; i++)
+{
+    Thread.Sleep(250);
+    Log($"t+{(i + 1) * 250}ms: pos={player.Position.TotalSeconds:F3}s curTime={CurTime():F3}s dur={Duration():F3}s " +
+        $"ready={ReadyState()} paused={IsPaused()} state={player.State}");
+}
+
+// Drive TransferVideoFrame explicitly through the presenter backbuffer to see its success flag.
+var presenterField = typeof(WallpaperWindowHost).GetField("_presenter",
+    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+object presenter = presenterField.GetValue(host)!;
+var renderMethod = presenter.GetType().GetMethod("Render")!;
+for (int i = 0; i < 6; i++)
+{
+    renderMethod.Invoke(presenter, new object[]
+    {
+        (Action<IntPtr, int, int>)((bb, w, h) =>
+        {
+            var rect = new Win32Native.RECT(0, 0, w, h);
+            bool ok = player.RenderFrame(bb, rect);
+            Log($"Manual RenderFrame ok={ok} curTime={CurTime():F3}s");
+        })
+    });
+    Thread.Sleep(300);
+}
+Log($"Final: pos={player.Position.TotalSeconds:F3}s ready={ReadyState()} paused={IsPaused()}");
 
 Step("Dispose player (timer still active)", () => player.Dispose());
 Step("host.SetVideoPlayer(null)", () => host.SetVideoPlayer(null));

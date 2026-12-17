@@ -4,3 +4,4 @@
 [   0.09s] BEGIN CreateVideoPlayer
 [   0.09s] END   CreateVideoPlayer
 [   0.09s] BEGIN Open
+[  10.01s] WATCHDOG: stuck at or after 'Open' for 10s+
