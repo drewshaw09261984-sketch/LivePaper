@@ -474,8 +474,8 @@ public sealed class WallpaperWindowHost : IDisposable
     }
 
     /// <summary>
-    /// Presents the attached video frame when a player is active, otherwise the static diagnostic fill.
-    /// Called on the window thread only, so all D3D11 work stays on a single thread.
+    /// Presents the attached video frame when a repaint is forced (resize, reattach, redraw),
+    /// otherwise the static diagnostic fill. Called on the window thread only.
     /// </summary>
     private void RenderSurface()
     {
@@ -483,7 +483,7 @@ public sealed class WallpaperWindowHost : IDisposable
 
         if (_videoPlayer is not null)
         {
-            RenderVideoFrame();
+            PaintVideoFrame();
             return;
         }
 
@@ -491,10 +491,26 @@ public sealed class WallpaperWindowHost : IDisposable
     }
 
     /// <summary>
+    /// Timer path: repaints only when the frame server reports a new decoded frame, so clear/blit/
+    /// present cost tracks the media frame rate instead of running at the timer rate. When no new
+    /// frame is due the last presented frame stays on screen (flip-model swapchains retain it).
+    /// </summary>
+    private void RenderVideoFrame()
+    {
+        IVideoPlayer? player = _videoPlayer;
+        if (player is null || !player.AdvanceFrame())
+        {
+            return;
+        }
+
+        PaintVideoFrame();
+    }
+
+    /// <summary>
     /// Composites the latest decoded frame over the background fill into the swapchain backbuffer.
     /// The destination rectangle is derived from the frame's native size and the player's fit mode.
     /// </summary>
-    private void RenderVideoFrame()
+    private void PaintVideoFrame()
     {
         DxgiSurfacePresenter? presenter = _presenter;
         IVideoPlayer? player = _videoPlayer;
@@ -503,14 +519,20 @@ public sealed class WallpaperWindowHost : IDisposable
         HostVisualOptions options = _visualOptions;
         presenter.Render((IntPtr backBuffer, int width, int height) =>
         {
-            presenter.ClearTexture(backBuffer, options.Red, options.Green, options.Blue);
-
             Win32Native.RECT destination = VideoLayoutMath.ComputeDestinationRect(
                 player.NativeWidth,
                 player.NativeHeight,
                 width,
                 height,
                 player.FitMode);
+
+            // Full-coverage fits (Fill/Stretch) overwrite every pixel, so the clear is pure waste.
+            bool hasLetterboxBars = destination.Left > 0 || destination.Top > 0 ||
+                                    destination.Right < width || destination.Bottom < height;
+            if (hasLetterboxBars)
+            {
+                presenter.ClearTexture(backBuffer, options.Red, options.Green, options.Blue);
+            }
 
             player.RenderFrame(backBuffer, destination);
         });

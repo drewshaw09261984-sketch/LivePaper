@@ -79,12 +79,19 @@ public class VideoEngineIntegrationTests
         Assert.True(player.HasVideo, "Sample media reported no video stream.");
         Assert.True(player.NativeWidth > 0 && player.NativeHeight > 0, $"Invalid native size {player.NativeWidth}x{player.NativeHeight}.");
 
+        // The engine runs in frame-server mode: the host's render timer drives the presentation clock via
+        // OnVideoStreamTick inside RenderFrame. Position must advance while that timer runs, and stay close
+        // to wall-clock (the engine paces frames by time, so it must not run away faster than real time).
         TimeSpan first = player.Position;
         Thread.Sleep(750);
         TimeSpan second = player.Position;
 
         Assert.Null(failure);
         Assert.True(second > first, $"Playback position did not advance: {first} -> {second}.");
+        double advancedSeconds = (second - first).TotalSeconds;
+        Assert.True(
+            advancedSeconds < 3.0,
+            $"Playback ran away faster than wall-clock: advanced {advancedSeconds:F2}s in ~0.75s (frame-server tick pacing broken).");
         Assert.Equal(VideoPlaybackState.Playing, player.State);
     }
 }

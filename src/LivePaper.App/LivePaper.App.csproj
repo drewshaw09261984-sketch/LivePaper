@@ -5,8 +5,10 @@
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>LivePaper.App</RootNamespace>
     <AssemblyName>LivePaper.App</AssemblyName>
+    <ApplicationIcon>..\..\assets\livepaper.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>AnyCPU;x64</Platforms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <UseWinUI>true</UseWinUI>
@@ -22,5 +24,13 @@
 
   <ItemGroup>
     <ProjectReference Include="..\LivePaper.Core\LivePaper.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\assets\livepaper.ico">
+      <Link>assets\livepaper.ico</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 </Project>

@@ -490,6 +490,61 @@ public static class Win32Native
     [DllImport(Kernel32)]
     public static extern uint GetCurrentThreadId();
 
+    /// <summary>Counts GDI (flags=0) or USER (flags=1) objects owned by a process; leak-canary for long runs.</summary>
+    [DllImport(User32)]
+    public static extern uint GetGuiResources(IntPtr hProcess, uint uiFlags);
+
+    // --- Phase 3 lifecycle: fullscreen detection, power, session lock, sleep/wake, Explorer restart ---
+
+    [DllImport(User32)]
+    public static extern IntPtr GetForegroundWindow();
+
+    [DllImport(User32, CharSet = CharSet.Unicode, SetLastError = true)]
+    public static extern uint RegisterWindowMessage(string lpString);
+
+    public const uint WM_POWERBROADCAST = 0x0218;
+    public const uint WM_WTSSESSION_CHANGE = 0x02B1;
+    public const uint PBT_APMSUSPEND = 0x0006;
+    public const uint PBT_APMRESUMEAUTOMATIC = 0x0007;
+    public const uint PBT_APMPOWERSTATUSCHANGE = 0x000A;
+    public const uint WTS_SESSION_LOCK = 0x7;
+    public const uint WTS_SESSION_UNLOCK = 0x8;
+    public const uint NotifyForThisSession = 0x0;
+    public const uint DeviceNotifyWindowHandle = 0x0;
+
+    public const string Wtsapi32 = "wtsapi32.dll";
+    public const string Powrprof = "powrprof.dll";
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct SYSTEM_POWER_STATUS
+    {
+        public byte ACLineStatus;
+        public byte BatteryFlag;
+        public byte BatteryLifePercent;
+        public byte SystemStatusFlag;
+        public uint BatteryLifeTime;
+        public uint BatteryFullLifeTime;
+    }
+
+    [DllImport(Kernel32)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool GetSystemPowerStatus(out SYSTEM_POWER_STATUS powerStatus);
+
+    [DllImport(Wtsapi32, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool WTSRegisterSessionNotification(IntPtr hWnd, uint dwFlags);
+
+    [DllImport(Wtsapi32)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool WTSUnRegisterSessionNotification(IntPtr hWnd);
+
+    /// <summary>Subscribes <paramref name="recipient"/> (an HWND when flags=0) to PBT_APMSUSPEND/RESUME.</summary>
+    [DllImport(Powrprof, SetLastError = true)]
+    public static extern uint PowerRegisterSuspendResumeNotification(uint flags, IntPtr recipient, out IntPtr registrationHandle);
+
+    [DllImport(Powrprof)]
+    public static extern uint PowerUnregisterSuspendResumeNotification(IntPtr registrationHandle);
+
     [DllImport(Gdi32)]
     public static extern IntPtr CreateSolidBrush(uint colorRef);
 

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="LivePaper.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="LivePaper — Phase 2 Video Engine">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid Padding="24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="LivePaper — Phase 1 + 2" Style="{ThemeResource TitleTextBlockStyle}" />
+            <TextBlock
+                Text="Win32 WorkerW injection plus hardware-accelerated Media Foundation playback rendered into the desktop swapchain."
+                Style="{ThemeResource BodyTextBlockStyle}"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+            <Button x:Name="InjectButton" Content="Inject Test Host" Style="{ThemeResource AccentButtonStyle}" Click="OnInjectClick" />
+            <Button x:Name="InjectAllMonitorsButton" Content="Inject All Monitors" Click="OnInjectAllMonitorsClick" />
+            <Button x:Name="DetachButton" Content="Detach Host" IsEnabled="False" Click="OnDetachClick" />
+            <Button x:Name="VerifyButton" Content="Verify Z-Order &amp; Styles" Click="OnVerifyClick" />
+            <ComboBox x:Name="ColorPresetComboBox" SelectedIndex="0" SelectionChanged="OnColorPresetChanged" Width="180">
+                <ComboBoxItem Content="Ocean Slate (Grid)" Tag="16,48,72,true" />
+                <ComboBoxItem Content="Emerald Deep (Grid)" Tag="12,68,52,true" />
+                <ComboBoxItem Content="Crimson Velvet (Grid)" Tag="92,20,38,true" />
+                <ComboBoxItem Content="Solid Slate (No Grid)" Tag="24,36,54,false" />
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12">
+            <TextBox
+                x:Name="VideoPathTextBox"
+                Width="400"
+                PlaceholderText="C:\Videos\wallpaper.mp4"
+                IsEnabled="False" />
+            <Button x:Name="LoadVideoButton" Content="Play as Wallpaper" IsEnabled="False" Click="OnLoadVideoClick" />
+            <Button x:Name="StopVideoButton" Content="Stop Video" IsEnabled="False" Click="OnStopVideoClick" />
+            <ComboBox x:Name="FitModeComboBox" SelectedIndex="0" SelectionChanged="OnFitModeChanged" Width="140" IsEnabled="False">
+                <ComboBoxItem Content="Fill (Crop)" Tag="Fill" />
+                <ComboBoxItem Content="Fit (Bars)" Tag="Fit" />
+                <ComboBoxItem Content="Stretch" Tag="Stretch" />
+            </ComboBox>
+        </StackPanel>
+
+        <Border
+            Grid.Row="3"
+            Padding="16"
+            CornerRadius="8"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1">
+            <ScrollViewer>
+                <TextBlock
+                    x:Name="DiagnosticsTextBlock"
+                    FontFamily="Consolas"
+                    FontSize="13"
+                    TextWrapping="Wrap"
+                    IsTextSelectionEnabled="True" />
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

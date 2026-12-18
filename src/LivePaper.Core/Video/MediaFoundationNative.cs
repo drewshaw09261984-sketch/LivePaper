@@ -72,6 +72,7 @@ internal static unsafe class MediaFoundationNative
     private const int SlotGetNativeVideoSize = 40;
     private const int SlotShutdown = 42;
     private const int SlotTransferVideoFrame = 43;
+    private const int SlotOnVideoStreamTick = 44;
 
     /// <summary>Source rectangle for <c>TransferVideoFrame</c> in normalized 0.0-1.0 coordinates.</summary>
     [StructLayout(LayoutKind.Sequential)]
@@ -224,6 +225,24 @@ internal static unsafe class MediaFoundationNative
         Win32Native.RECT dst = destinationRect;
         MFARGB border = borderColor;
         return fn(engine, destinationTexture, null, &dst, &border);
+    }
+
+    /// <summary>
+    /// Frame-server tick (<c>IMFMediaEngine::OnVideoStreamTick</c>, mfmediaengine.h vtable slot 44).
+    /// When the engine renders headlessly into a DXGI surface via <see cref="EngineTransferVideoFrame"/>
+    /// (no output HWND), the application owns the presentation clock: each tick advances it and reports
+    /// whether a newly decoded frame is available. Returns <c>S_OK</c> when a new frame is ready to
+    /// transfer, <c>S_FALSE</c> when the current frame should be held. Without this the clock never
+    /// advances and only the first frame is ever served.
+    /// </summary>
+    public static int EngineVideoStreamTick(IntPtr engine, out long presentationTime)
+    {
+        void** vt = *(void***)engine;
+        var fn = (delegate* unmanaged[Stdcall]<IntPtr, long*, int>)vt[SlotOnVideoStreamTick];
+        long pts = 0;
+        int hr = fn(engine, &pts);
+        presentationTime = pts;
+        return hr;
     }
 
     private static int CallVoid(IntPtr obj, int slot)

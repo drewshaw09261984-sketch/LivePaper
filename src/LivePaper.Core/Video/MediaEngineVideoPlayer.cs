@@ -17,6 +17,7 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
 
     private readonly IntPtr _device;
     private readonly object _sync = new();
+    private readonly object _operationSync = new();
     private readonly EngineNotify _notify;
     private readonly ConcurrentQueue<(uint MediaEvent, ulong Param1, uint Param2)> _eventQueue = new();
     private readonly AutoResetEvent _eventSignal = new(false);
@@ -146,29 +147,43 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
             throw new FileNotFoundException("Video file not found.", fullPath);
         }
 
-        lock (_sync)
+        string url = new Uri(fullPath).AbsoluteUri;
+
+        lock (_operationSync)
         {
-            ReleaseEngine();
-            EnsureMediaFoundationStarted();
-            CreateEngine();
+            IntPtr engine;
+            lock (_sync)
+            {
+                ReleaseEngine();
+                EnsureMediaFoundationStarted();
+                CreateEngine();
+                engine = _engine;
 
-            _sourcePath = fullPath;
-            _nativeWidth = 0;
-            _nativeHeight = 0;
-            _state = VideoPlaybackState.Loading;
+                _sourcePath = fullPath;
+                _nativeWidth = 0;
+                _nativeHeight = 0;
+                _state = VideoPlaybackState.Loading;
+            }
 
-            string url = new Uri(fullPath).AbsoluteUri;
-            int hr = MediaFoundationNative.EngineSetSource(_engine, url);
+            // IMFMediaEngine callbacks can synchronously re-enter the callback interface while SetSource/Load
+            // is processed. Native calls must remain outside _sync so event dispatch can update player state.
+            int hr = MediaFoundationNative.EngineSetSource(engine, url);
             if (hr != 0)
             {
-                ReportFailure($"IMFMediaEngine::SetSource failed (0x{hr:X8}).", hr);
+                lock (_sync)
+                {
+                    ReportFailure($"IMFMediaEngine::SetSource failed (0x{hr:X8}).", hr);
+                }
                 return;
             }
 
-            hr = MediaFoundationNative.EngineLoad(_engine);
+            hr = MediaFoundationNative.EngineLoad(engine);
             if (hr != 0)
             {
-                ReportFailure($"IMFMediaEngine::Load failed (0x{hr:X8}).", hr);
+                lock (_sync)
+                {
+                    ReportFailure($"IMFMediaEngine::Load failed (0x{hr:X8}).", hr);
+                }
             }
         }
     }
@@ -242,14 +257,38 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
 
     public void Stop()
     {
+        lock (_operationSync)
+        {
+            lock (_sync)
+            {
+                _playWhenReady = false;
+                ReleaseEngine();
+                _sourcePath = null;
+                _nativeWidth = 0;
+                _nativeHeight = 0;
+                _state = VideoPlaybackState.Unloaded;
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    public bool AdvanceFrame()
+    {
+        if (_disposed || _state != VideoPlaybackState.Playing)
+        {
+            return false;
+        }
+
         lock (_sync)
         {
-            _playWhenReady = false;
-            ReleaseEngine();
-            _sourcePath = null;
-            _nativeWidth = 0;
-            _nativeHeight = 0;
-            _state = VideoPlaybackState.Unloaded;
+            if (_engine == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            // Frame-server mode: the tick owns the presentation clock and reports whether a newly
+            // decoded frame is due. Presenters repaint only on true, so GPU work tracks media rate.
+            return MediaFoundationNative.EngineVideoStreamTick(_engine, out _) == 0;
         }
     }
 
@@ -287,12 +326,15 @@ public sealed class MediaEngineVideoPlayer : IVideoPlayer
             return;
         }
 
-        lock (_sync)
+        lock (_operationSync)
         {
-            _disposed = true;
-            ReleaseEngine();
-            _sourcePath = null;
-            _state = VideoPlaybackState.Unloaded;
+            lock (_sync)
+            {
+                _disposed = true;
+                ReleaseEngine();
+                _sourcePath = null;
+                _state = VideoPlaybackState.Unloaded;
+            }
         }
 
         _eventShutdown = true;

@@ -101,6 +101,14 @@ public interface IVideoPlayer : IDisposable
     void Stop();
 
     /// <summary>
+    /// Advances the playback clock one frame-server tick and reports whether a newly decoded frame
+    /// is ready for <see cref="RenderFrame"/>. Presenters call this on their render timer and repaint
+    /// only when it returns true, so GPU work tracks the media frame rate instead of the display rate.
+    /// Returns false while paused, unloaded, or when no new frame is due.
+    /// </summary>
+    bool AdvanceFrame();
+
+    /// <summary>
     /// Transfers the most recently decoded frame into <paramref name="destinationTexture"/>
     /// (an <c>ID3D11Texture2D</c>) clipped to <paramref name="destinationRect"/>.
     /// Returns false when no frame is ready or the transfer failed.
