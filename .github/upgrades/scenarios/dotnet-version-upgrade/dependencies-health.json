@@ -1,0 +1,1050 @@
+{
+  "packageGovernance": {
+    "totalDistinctPackages": 30,
+    "totalVersionDriftInstances": 0,
+    "targetFramework": "net10.0",
+    "packages": [
+      {
+        "name": "Microsoft.CodeCoverage",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "17.11.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "17.11.1",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.NET.Test.Sdk",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "17.11.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "17.11.1",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.TestPlatform.ObjectModel",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "17.11.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "17.11.1",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.TestPlatform.TestHost",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "17.11.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "17.11.1",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Web.WebView2",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.0.3719.77",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.0.3719.77",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Windows.AI.MachineLearning",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.5.103",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.5.103",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Windows.SDK.BuildTools",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "10.0.26100.4654",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "10.0.26100.4654",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Windows.SDK.BuildTools.MSIX",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.7.251221100",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.7.251221100",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.AI",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.Base",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.DWrite",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.Foundation",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.InteractiveExperiences",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.ML",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.Runtime",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.Search",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.Widgets",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.WindowsAppSDK.WinUI",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.2",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Newtonsoft.Json",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "13.0.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "13.0.1",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.Numerics.Tensors",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "9.0.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "9.0.0",
+            "projects": [
+              "LivePaper.App"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.Reflection.Metadata",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.6.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.6.0",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "xunit",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.9.2",
+        "isCompatible": false,
+        "description": "NuGet package is deprecated",
+        "versions": [
+          {
+            "version": "2.9.2",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "xunit.abstractions",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.0.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.0.3",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "xunit.analyzers",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.16.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.16.0",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "xunit.assert",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.9.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.9.2",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "xunit.core",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.9.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.9.2",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "xunit.extensibility.core",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.9.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.9.2",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "xunit.extensibility.execution",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.9.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.9.2",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "xunit.runner.visualstudio",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.8.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.8.2",
+            "projects": [
+              "LivePaper.Core.Tests"
+            ],
+            "isRecommended": true
+          }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "LivePaper.App",
+      "path": "src\\LivePaper.App\\LivePaper.App.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net8.0-windows10.0.19041.0"
+      ],
+      "targetFramework": "net10.0",
+      "dependencies": {
+        "packages": [
+          {
+            "name": "Microsoft.Web.WebView2",
+            "version": "1.0.3719.77",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.WinUI \u003E Microsoft.Web.WebView2"
+            ]
+          },
+          {
+            "name": "Microsoft.Windows.AI.MachineLearning",
+            "version": "2.5.103",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.ML \u003E Microsoft.Windows.AI.MachineLearning"
+            ]
+          },
+          {
+            "name": "Microsoft.Windows.SDK.BuildTools",
+            "version": "10.0.26100.4654",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "src\\LivePaper.App\\LivePaper.App.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.Windows.SDK.BuildTools.MSIX",
+            "version": "1.7.251221100",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.Base \u003E Microsoft.Windows.SDK.BuildTools.MSIX"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK",
+            "version": "2.7.2",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "src\\LivePaper.App\\LivePaper.App.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.AI",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.AI"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.Base",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.Base"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.DWrite",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.DWrite"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.Foundation",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.Foundation"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.InteractiveExperiences",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.InteractiveExperiences"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.ML",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.ML"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.Runtime",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.Runtime"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.Search",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.Search"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.Widgets",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.Widgets"
+            ]
+          },
+          {
+            "name": "Microsoft.WindowsAppSDK.WinUI",
+            "version": "2.7.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.WinUI"
+            ]
+          },
+          {
+            "name": "System.Numerics.Tensors",
+            "version": "9.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.WindowsAppSDK \u003E Microsoft.WindowsAppSDK.ML \u003E Microsoft.Windows.AI.MachineLearning \u003E System.Numerics.Tensors"
+            ]
+          }
+        ],
+        "assemblies": [
+          {
+            "name": "Microsoft.Web.WebView2.Core.Projection",
+            "version": "",
+            "isTransitive": true,
+            "compatibility": "valid"
+          }
+        ],
+        "projectReferences": [
+          {
+            "name": "LivePaper.Core",
+            "isTransitive": false,
+            "definedIn": [
+              {
+                "path": "src\\LivePaper.App\\LivePaper.App.csproj"
+              }
+            ],
+            "referencedProjectPath": "src\\LivePaper.Core\\LivePaper.Core.csproj",
+            "compatibility": "valid"
+          }
+        ],
+        "frameworkReferences": []
+      },
+      "imports": [
+        {
+          "path": "Directory.Build.props",
+          "isLocal": true
+        }
+      ]
+    },
+    {
+      "name": "LivePaper.Bench",
+      "path": "tools\\LivePaper.Bench\\LivePaper.Bench.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net8.0-windows10.0.19041.0"
+      ],
+      "targetFramework": "net10.0",
+      "dependencies": {
+        "packages": [],
+        "assemblies": [],
+        "projectReferences": [
+          {
+            "name": "LivePaper.Core",
+            "isTransitive": false,
+            "definedIn": [
+              {
+                "path": "tools\\LivePaper.Bench\\LivePaper.Bench.csproj"
+              }
+            ],
+            "referencedProjectPath": "src\\LivePaper.Core\\LivePaper.Core.csproj",
+            "compatibility": "valid"
+          }
+        ],
+        "frameworkReferences": []
+      },
+      "imports": [
+        {
+          "path": "Directory.Build.props",
+          "isLocal": true
+        }
+      ]
+    },
+    {
+      "name": "LivePaper.Core",
+      "path": "src\\LivePaper.Core\\LivePaper.Core.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net8.0-windows10.0.19041.0"
+      ],
+      "targetFramework": "net10.0",
+      "dependencies": {
+        "packages": [],
+        "assemblies": [],
+        "projectReferences": [],
+        "frameworkReferences": []
+      },
+      "imports": [
+        {
+          "path": "Directory.Build.props",
+          "isLocal": true
+        }
+      ]
+    },
+    {
+      "name": "LivePaper.Core.Tests",
+      "path": "tests\\LivePaper.Core.Tests\\LivePaper.Core.Tests.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net8.0-windows10.0.19041.0"
+      ],
+      "targetFramework": "net10.0",
+      "dependencies": {
+        "packages": [
+          {
+            "name": "Microsoft.CodeCoverage",
+            "version": "17.11.1",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.NET.Test.Sdk \u003E Microsoft.CodeCoverage"
+            ]
+          },
+          {
+            "name": "Microsoft.NET.Test.Sdk",
+            "version": "17.11.1",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "tests\\LivePaper.Core.Tests\\LivePaper.Core.Tests.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.TestPlatform.ObjectModel",
+            "version": "17.11.1",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.NET.Test.Sdk \u003E Microsoft.TestPlatform.TestHost \u003E Microsoft.TestPlatform.ObjectModel"
+            ]
+          },
+          {
+            "name": "Microsoft.TestPlatform.TestHost",
+            "version": "17.11.1",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.NET.Test.Sdk \u003E Microsoft.TestPlatform.TestHost"
+            ]
+          },
+          {
+            "name": "Newtonsoft.Json",
+            "version": "13.0.1",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.NET.Test.Sdk \u003E Microsoft.TestPlatform.TestHost \u003E Newtonsoft.Json"
+            ]
+          },
+          {
+            "name": "System.Reflection.Metadata",
+            "version": "1.6.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.NET.Test.Sdk \u003E Microsoft.TestPlatform.TestHost \u003E Microsoft.TestPlatform.ObjectModel \u003E System.Reflection.Metadata"
+            ]
+          },
+          {
+            "name": "xunit",
+            "version": "2.9.2",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "tests\\LivePaper.Core.Tests\\LivePaper.Core.Tests.csproj"
+              }
+            ],
+            "description": "NuGet package is deprecated",
+            "compatibility": "newVersionNeeded",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "xunit.abstractions",
+            "version": "2.0.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "xunit \u003E xunit.core \u003E xunit.extensibility.core \u003E xunit.abstractions"
+            ]
+          },
+          {
+            "name": "xunit.analyzers",
+            "version": "1.16.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "xunit \u003E xunit.analyzers"
+            ]
+          },
+          {
+            "name": "xunit.assert",
+            "version": "2.9.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "xunit \u003E xunit.assert"
+            ]
+          },
+          {
+            "name": "xunit.core",
+            "version": "2.9.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "xunit \u003E xunit.core"
+            ]
+          },
+          {
+            "name": "xunit.extensibility.core",
+            "version": "2.9.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "xunit \u003E xunit.core \u003E xunit.extensibility.core"
+            ]
+          },
+          {
+            "name": "xunit.extensibility.execution",
+            "version": "2.9.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "xunit \u003E xunit.core \u003E xunit.extensibility.execution"
+            ]
+          },
+          {
+            "name": "xunit.runner.visualstudio",
+            "version": "2.8.2",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "tests\\LivePaper.Core.Tests\\LivePaper.Core.Tests.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          }
+        ],
+        "assemblies": [],
+        "projectReferences": [
+          {
+            "name": "LivePaper.Core",
+            "isTransitive": false,
+            "definedIn": [
+              {
+                "path": "tests\\LivePaper.Core.Tests\\LivePaper.Core.Tests.csproj"
+              }
+            ],
+            "referencedProjectPath": "src\\LivePaper.Core\\LivePaper.Core.csproj",
+            "compatibility": "valid"
+          }
+        ],
+        "frameworkReferences": []
+      },
+      "imports": [
+        {
+          "path": "Directory.Build.props",
+          "isLocal": true
+        }
+      ]
+    }
+  ]
+}
